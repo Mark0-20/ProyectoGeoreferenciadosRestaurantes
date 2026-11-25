@@ -19,6 +19,16 @@ function el(tag, className, text) {
   return node;
 }
 
+// Los botones del popup cambian el contenido del popup (y por eso se quitan del DOM al hacer clic).
+// Si el clic sigue subiendo hasta el mapa, Leaflet ya no encuentra el botón dentro del popup,
+// cree que fue un clic en el mapa: cierra el popup y deja un pin nuevo. stopPropagation lo evita.
+function onClick(button, handler) {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    handler(event);
+  });
+}
+
 function field(labelText, input) {
   const group = el("div", "popup-field");
   group.append(el("label", "", labelText), input);
@@ -27,7 +37,6 @@ function field(labelText, input) {
 
 export function buildPlacePopup(place, categories, { onSave, onDelete }) {
   const root = el("div", "popup-content");
-  root.addEventListener("click", (event) => event.stopPropagation());
   const [lng, lat] = place.location.coordinates;
 
   function showView() {
@@ -38,8 +47,8 @@ export function buildPlacePopup(place, categories, { onSave, onDelete }) {
     const deleteButton = el("button", "button button-danger button-small", "Eliminar");
     editButton.type = "button";
     deleteButton.type = "button";
-    editButton.addEventListener("click", showEdit);
-    deleteButton.addEventListener("click", () => {
+    onClick(editButton, showEdit);
+    onClick(deleteButton, () => {
       if (confirm(`¿Seguro que deseas eliminar "${place.name}"? También se borrarán sus reseñas y platillos.`)) {
         onDelete(place.id);
       }
@@ -93,9 +102,9 @@ export function buildPlacePopup(place, categories, { onSave, onDelete }) {
     const cancelButton = el("button", "button button-secondary button-small", "Cancelar");
     saveButton.type = "button";
     cancelButton.type = "button";
-    cancelButton.addEventListener("click", showView);
+    onClick(cancelButton, showView);
 
-    saveButton.addEventListener("click", async () => {
+    onClick(saveButton, async () => {
       if (!name.value.trim() || !description.value.trim() || !category.value) {
         message.textContent = "Completa nombre, descripción y categoría";
         message.hidden = false;
