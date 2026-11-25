@@ -27,6 +27,7 @@ function field(labelText, input) {
 
 export function buildPlacePopup(place, categories, { onSave, onDelete }) {
   const root = el("div", "popup-content");
+  root.addEventListener("click", (event) => event.stopPropagation());
   const [lng, lat] = place.location.coordinates;
 
   function showView() {
