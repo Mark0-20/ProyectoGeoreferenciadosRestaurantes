@@ -54,8 +54,6 @@ npm run dev              # http://localhost:5173
 | | `FRONTEND_ORIGINS` | Orígenes permitidos por CORS, separados por coma |
 | `frontend/.env` | `VITE_API_URL` | URL de la API (termina en `/api`) |
 
-> **Nunca subas los archivos `.env`.** Ya están en `.gitignore`; solo se sube `.env.example`.
-
 ## Despliegue
 
 1. **Atlas:** en *Network Access* permite la IP del backend (para pruebas, `0.0.0.0/0`).
